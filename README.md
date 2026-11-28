@@ -41,10 +41,10 @@ There may be a few ways to do this, but the only tested and recommended path is 
 
 1. Install [msys2](https://www.msys2.org/) and [libjpegturbo](https://www.libjpeg-turbo.org/). Ensure *libjpegturbo.dll* is on path or in the root of this folder.
 
-1. In a Mingw64 terminal from msys2, run `pacman -S mingw-w64-x86_64-gcc` and `pacman -S mingw-w64-x86_64-libjpeg-turbo`.
-Ensure the bin folder in Mingw64 is on *PATH*.
+1. In a UCRT64 terminal from msys2, run `pacman -S mingw-w64-ucrt-x86_64-gcc` and `pacman -S mingw-w64-ucrt-x86_64-libjpeg-turbo`.
+Ensure the bin folder in UCRT64 is on *PATH*.
 
-1. Install make, this can be in msys2 `pacman -S mingw-w64-x86_64-make` or elsewhere like GNU.
+1. Install make, this can be in msys2 `pacman -S mingw-w64-ucrt-x86_64-make` or elsewhere like GNU.
 It may be helpful to put this on *PATH* for convenience.
 
 ### Linux Dependencies
