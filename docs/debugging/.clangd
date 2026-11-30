@@ -5,4 +5,4 @@ CompileFlags:
     - --target=x86_64-w64-windows-gnu
     - -IC:\Users\<you>\AppData\Local\Programs\Python\Python312/include/
     - -IC:\Python\Personal-Image-Viewer\image_viewer\c_extensions
-    - -IC:\msys64\mingw64\include
+    - -IC:\msys64\ucrt64\include
