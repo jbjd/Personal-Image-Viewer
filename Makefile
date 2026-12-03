@@ -20,18 +20,15 @@ else
 	PYTHON_EXECUTABLE = $(DEFAULT_PYTHON)
 endif
 
-# Base prefix ignores venv
-override PYTHON_BASE_PREFIX := $(shell $(PYTHON_EXECUTABLE) -sSc "import sys;print(sys.base_prefix)")
-
 # Install step python may be venv or not
 # But for compiling C we need to use the real python installation
 ifeq ($(OS),Windows_NT)
-	PYTHON_LIBS = $(PYTHON_BASE_PREFIX)/libs/
-	PYTHON_INCLUDES = $(PYTHON_BASE_PREFIX)/include/
+PYTHON_LIBS = $(shell $(PYTHON_EXECUTABLE) -sSc "import sys;print(sys.base_prefix + '/libs/')")
 else
-	PYTHON_LIBS = $(PYTHON_BASE_PREFIX)/libs/python3.12/
-	PYTHON_INCLUDES = $(PYTHON_BASE_PREFIX)/include/python3.12/
+PYTHON_LIBS = $(shell $(PYTHON_EXECUTABLE) -sSc "import sysconfig; print(sysconfig.get_config_var('LIBDIR'))")
 endif
+
+PYTHON_INCLUDES = $(shell $(PYTHON_EXECUTABLE) -sSc "import sysconfig; print(sysconfig.get_path('include'))")
 
 OPTIMIZATION_FLAG = -O3
 EXTRA_C_FLAGS = -Wall -Werror
