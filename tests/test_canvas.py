@@ -39,7 +39,7 @@ def test_create_assets(
 def test_create_topbar(canvas: CustomCanvas, example_image: Image):
     # Should store image after creation or garbage collector kills topbar
     display_image = PhotoImage(example_image)
-    canvas.create_topbar(display_image)
+    canvas.create_topbar(display_image, 0)
     assert canvas._topbar is display_image
 
 

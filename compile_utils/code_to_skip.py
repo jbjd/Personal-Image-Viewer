@@ -26,6 +26,9 @@ from image_viewer.image.resizer import JPEG_MAX_DIMENSION
 from image_viewer.ui.button_icon_factory import DEFAULT_ICON_SIZE
 from image_viewer.ui.rename_entry import _ERROR_COLOR, _MAX_ENTRY_SIZE
 
+if sys.version_info >= (3, 15):
+    raise NotImplementedError("Need to check __lazy_modules__ skips")
+
 modules_to_skip: list[str] = [
     "argparse",
     "bz2",
@@ -121,6 +124,7 @@ else:
 
 # Module independent skips
 
+assignments_to_always_skip: set[str] = {"__lazy_modules__"}
 decorators_to_always_skip: set[str] = {
     "abc.abstractmethod",
     "abstractmethod",
@@ -138,7 +142,6 @@ assignments_to_skip: dict[str, set[str]] = {
     "PIL.ImageDraw": {"Outline"},
     "PIL.ImageFile": {"logger"},
     "PIL.ImagePalette": {"tostring"},
-    "PIL.ImageTk": {"__lazy_modules__"},
     "PIL.JpegImagePlugin": {"format_description"},
     "PIL.PngImagePlugin": {"format_description", "logger"},
     "PIL.WebPImagePlugin": {"format_description"},
@@ -200,6 +203,7 @@ functions_to_skip: dict[str, set[str]] = {
         "fromarrow",
         "fromqimage",
         "fromqpixmap",
+        "effect_spread",
         "getexif",
         "getextrema",
         "getmodebandnames",
@@ -210,6 +214,7 @@ functions_to_skip: dict[str, set[str]] = {
         "putalpha",
         "radial_gradient",
         "register_mime",
+        "remap_palette",
         "show",
         "thumbnail",
         "toqimage",
@@ -284,6 +289,7 @@ functions_to_skip: dict[str, set[str]] = {
         "exif_transpose",
         "fit",
         "grayscale",
+        "invert",
         "mirror",
         "pad",
         "posterize",

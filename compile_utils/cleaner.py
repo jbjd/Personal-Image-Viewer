@@ -34,6 +34,7 @@ from personal_python_ast_optimizer.typing import ConstantCall, FoldableConstant
 from personal_simple_tcl_minifier.parse import tcl_minify_folder
 
 from compile_utils.code_to_skip import (
+    assignments_to_always_skip,
     assignments_to_skip,
     classes_to_skip,
     decorators_to_always_skip,
@@ -269,8 +270,15 @@ def _get_tokens_to_skip_config(module_import_path: str) -> TokensToSkipConfig:
     _warn_all: list = []
 
     assignments: set[str] | None = assignments_to_skip.pop(module_import_path, None)
+    assignments = (
+        assignments_to_always_skip
+        if assignments is None
+        else assignments.union(assignments_to_always_skip)
+    )
     assignments_input: TokensToSkip[str] | None = (
-        TokensToSkip(assignments, _warn_all) if assignments is not None else None
+        TokensToSkip(assignments, assignments_to_always_skip)
+        if assignments is not None
+        else None
     )
 
     classes: set[str] | None = classes_to_skip.pop(module_import_path, None)

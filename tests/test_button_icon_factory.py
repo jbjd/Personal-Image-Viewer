@@ -15,7 +15,7 @@ def test_create_icons(
     """Should successfully create all icons as PhotoImages."""
     topbar: PhotoImage = button_icon_factory.make_topbar_image(1920)
     assert isinstance(topbar, PhotoImage)
-    assert topbar.width() == 1920
+    assert topbar.width() == 1920 - 32 - 32 - 32 - 32
     assert topbar.height() == 32
 
     _assert_icons(button_icon_factory.make_exit_icons())

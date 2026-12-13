@@ -219,7 +219,9 @@ class ViewerApp:
 
         button_icon_factory = ButtonIconFactory(icon_size)
 
-        canvas.create_topbar(button_icon_factory.make_topbar_image(screen_width))
+        canvas.create_topbar(
+            button_icon_factory.make_topbar_image(screen_width), icon_size
+        )
         # weird case, scale x offset by height, not width, since icon to its left
         # is scaled by height, small screen could overlap otherwise
         canvas.create_name_text(

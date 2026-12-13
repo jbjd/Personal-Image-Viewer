@@ -118,11 +118,16 @@ class CustomCanvas(Canvas):
 
         return image_id
 
-    def create_topbar(self, topbar_img: PhotoImage) -> None:
+    def create_topbar(self, topbar_img: PhotoImage, icon_size: int) -> None:
         """Creates the topbar and stores it."""
         self._topbar = topbar_img  # save from garbage collector
         self.create_image(
-            0, 0, image=topbar_img, anchor="nw", tag=TkTags.TOPBAR, state="hidden"
+            icon_size,
+            0,
+            image=topbar_img,
+            anchor="nw",
+            tag=TkTags.TOPBAR,
+            state="hidden",
         )
 
     def create_name_text(self, x: int, y: int) -> None:

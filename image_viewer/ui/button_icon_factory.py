@@ -49,7 +49,8 @@ class ButtonIconFactory:
     def make_topbar_image(self, screen_width: int) -> PhotoImage:
         """Makes partially transparent bar used on the screen."""
         topbar_rgba: tuple[int, int, int, int] = (60, 60, 60, 170)
-        size: tuple[int, int] = (screen_width, self.icon_size[0])
+        icon_size: int = self.icon_size[0]
+        size: tuple[int, int] = (screen_width - (icon_size * 4), icon_size)
         return PhotoImage(new_image("RGBA", size, topbar_rgba))
 
     def _draw_x_symbol(self, draw: ImageDraw) -> PhotoImage:
