@@ -72,7 +72,7 @@ code_folder_path: str = os.path.join(working_folder, IMAGE_VIEWER_NAME)
 nuitka_dist_path: str = os.path.join(build_folder_path, TARGET_MODULE + ".dist")
 
 assume_this_machine: bool = not args.distribution
-uglify: bool = not args.debug
+uglify: bool = not args.skip_uglify
 
 _logger = get_logger()
 

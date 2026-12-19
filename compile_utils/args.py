@@ -55,6 +55,7 @@ class PivArgs(StrEnum):
     NO_CACHE = "--no-cache"
     DEBUG = "--debug"
     SKIP_NUITKA = "--skip-nuitka"
+    SKIP_UGLIFY = "--skip-uglify"
 
 
 class PivPluginArgs(StrEnum):
@@ -73,6 +74,7 @@ class CompileNamespace(Namespace):
     strip: bool
     distribution: bool
     skip_nuitka: bool
+    skip_uglify: bool
     quiet: bool
     verbose: bool
     extra_checks: bool
@@ -146,6 +148,11 @@ class CompileArgumentParser:
                 "Only creates the tmp folder as it would be before compilation. "
                 f"Disables {PivArgs.NO_CACHE} if also passed."
             ),
+            is_development=True,
+        )
+        self.add_argument(
+            PivArgs.SKIP_UGLIFY,
+            "Skips uglifying of some python tokens.",
             is_development=True,
         )
 
