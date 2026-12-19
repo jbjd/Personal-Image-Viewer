@@ -74,13 +74,13 @@ class ImageFileManager:
     def move_to_new_file(self) -> bool:
         """Opens native open file dialog and points to new image if selected.
         Returns True if user selected a file, False if dialog was exited."""
-        new_file_path: str = askopenfilename(
+        new_file_path = askopenfilename(
             title="Open Image",
             initialdir=self.image_folder,
             filetypes=self._dialog_file_types,
         )
 
-        if new_file_path == "":
+        if not new_file_path:
             return False
 
         chosen_file: str = os.path.basename(new_file_path)

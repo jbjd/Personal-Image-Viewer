@@ -2,6 +2,6 @@ personal-testing-tools @ git+https://github.com/jbjd/Python-Testing-Tools@v1.1.0
 clang-format~=23.1.0
 codespell==2.4.3
 coverage~=7.17.0
-mypy==2.4.1
+mypy==2.5.0
 pytest~=9.2.0
-ruff==0.17.7
+ruff==0.17.8
