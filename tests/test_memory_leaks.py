@@ -18,10 +18,6 @@ if sys.platform == "win32":
         get_files_in_folder,
         read_buffer_as_base64_and_copy_to_clipboard,
     )
-else:
-    # mypy
-    get_files_in_folder = lambda _: ""
-    read_buffer_as_base64_and_copy_to_clipboard = lambda _: None
 
 
 class TestLeaks(MemoryLeakTestCaseExt):  # noqa: D101

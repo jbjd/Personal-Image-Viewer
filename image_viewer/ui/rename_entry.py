@@ -28,7 +28,9 @@ class RenameEntry(Entry, UIElementBase):
         UIElementBase.__init__(self, canvas_id)
 
         self._entry_text = StringVar()
-        self._entry_text.trace("w", lambda *_: _validate_input(self._entry_text))
+        self._entry_text.trace_add(
+            "write", lambda *_: _validate_input(self._entry_text)
+        )
 
         Entry.__init__(
             self,

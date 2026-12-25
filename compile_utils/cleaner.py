@@ -334,7 +334,9 @@ def _get_perf_optimizations_config(
     )
     names_no_warn: set[str] = set()
 
-    calls_to_fold: dict[str, ConstantCall] = foldable_calls.pop(module_import_path, {})
+    calls_to_fold: dict[str, FoldableConstant | ConstantCall] = foldable_calls.pop(
+        module_import_path, {}
+    )
     calls_no_warn: set[str] = set()
 
     if module_name in module_foldable_constants:

@@ -9,8 +9,6 @@ from tests.utils.mocks import MockEvent
 
 _MODULE_PATH: str = "image_viewer.viewer"
 
-# mypy: disable-error-code="method-assign"
-
 
 def test_pixel_scaling(viewer: ViewerApp):
     """Should correctly scale sizes to the screen."""

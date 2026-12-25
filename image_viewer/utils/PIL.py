@@ -133,7 +133,7 @@ def _get_longest_line_dimensions(text: str) -> tuple[int, int]:
     """Returns width and height of longest string in a string with multiple lines."""
     longest_line: str = max(text.split("\n"), key=len)
 
-    width_offset, height_offset, width, height = ImageDraw.font.getbbox(longest_line)  # type: ignore[union-attr]
+    width_offset, height_offset, width, height = ImageDraw.font.getbbox(longest_line)  # ty: ignore[missing-union-attribute]
 
     return int(width + width_offset), int(height + height_offset)
 
@@ -181,7 +181,7 @@ def get_placeholder_for_errored_image(
     draw.line((0, 0, screen_width, screen_height), line_rgb, width=line_width)
 
     # Write title
-    *_, w, h = ImageDraw.font.getbbox(error_title)  # type: ignore[union-attr]
+    *_, w, h = ImageDraw.font.getbbox(error_title)  # ty: ignore[missing-union-attribute]
     y_offset: int = screen_height - int(h * (5 + formatted_error.count("\n"))) >> 1
     x_offset: int = int(screen_width - w) >> 1
     draw.text((x_offset, y_offset), error_title, TEXT_RGB)
@@ -236,7 +236,7 @@ def _stop_unwanted_PIL_imports() -> None:  # noqa: N802
 
     # Edit plugins and preinit to avoid importing many unused image modules
     _Image._plugins = []
-    _Image.preinit = _preinit
+    _Image.preinit = _preinit  # ty: ignore[invalid-assignment]
 
 
 def init_PIL(font_file: str, font_size: int) -> None:  # noqa: N802

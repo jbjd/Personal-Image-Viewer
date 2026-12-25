@@ -15,14 +15,14 @@ def test_error_flash(rename_entry: RenameEntry):
     # If we force no delay for testing, it should go back to white immediately
     with patch.object(rename_entry, "after", lambda _, callback: callback()):
         rename_entry.error_flash()
-        current_background = rename_entry.config()["background"][4]  # type: ignore[index]
+        current_background = rename_entry.config()["background"][4]  # ty: ignore[not-subscriptable]
         assert current_background == TEXT_RGB
 
     # If we disable the callback that error_flash normally calls after a delay,
     # it should be error color
     with patch.object(rename_entry, "after"):
         rename_entry.error_flash()
-        current_background = rename_entry.config()["background"][4]  # type: ignore[index]
+        current_background = rename_entry.config()["background"][4]  # ty: ignore[not-subscriptable]
         assert current_background == _ERROR_COLOR
 
 
@@ -57,12 +57,12 @@ def test_resize_hover(rename_entry: RenameEntry, canvas: CustomCanvas):
         with patch.object(RenameEntry, "cget", lambda *_: 250):
             # If able to resize, change cursor
             rename_entry._resize(canvas, 251)
-            cursor = rename_entry.config()["cursor"][4]  # type: ignore[index]
+            cursor = rename_entry.config()["cursor"][4]  # ty: ignore[not-subscriptable]
             assert cursor == "sb_h_double_arrow"
 
             # When the cursor is now far away, go back to normal
             rename_entry._resize(canvas, 1)
-            cursor = rename_entry.config()["cursor"][4]  # type: ignore[index]
+            cursor = rename_entry.config()["cursor"][4]  # ty: ignore[not-subscriptable]
             assert cursor == ""
 
         mock_itemconfig.assert_not_called()

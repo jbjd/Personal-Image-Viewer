@@ -84,7 +84,7 @@ validate:
 	ruff check .
 	ruff format --check
 	clang-format -n -Werror $(C_AND_H_FILES)
-	mypy .
+	ty check .
 	codespell
 
 test: export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1

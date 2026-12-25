@@ -53,10 +53,10 @@ class MockImage(Image):
         if n_frames > 1:  # Like PIL, only set for animations
             self.is_animated: bool = True
 
-    def convert(self, mode: str) -> Image:  # type: ignore[override]
+    def convert(self, mode: str) -> Image:  # ty: ignore[incompatible-method-override]
         return MockImage(self.n_frames, self.format, mode)
 
-    def save(self, *_: list[Any], **kwargs: dict[str, Any]) -> None:  # type: ignore[override]
+    def save(self, *_: list[Any], **kwargs: dict[str, Any]) -> None:  # ty: ignore[incompatible-method-override]
         pass
 
     def close(self) -> None:
