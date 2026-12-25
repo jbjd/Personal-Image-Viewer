@@ -28,7 +28,8 @@ jobs:
 
       - name: Install Validate Dependencies
         run: |
-          pip install -r requirements_dev.txt
+          pip install --group requirements
+          pip install --group dev
           sudo apt-get install libturbojpeg0-dev -y
           make build-all
 
@@ -37,9 +38,6 @@ jobs:
 
       - name: Validate
         run: make validate
-
-      - name: Install Dependencies
-        run: pip install -r requirements.txt
 
         # xvfb enables tkinter in these tests
       - name: Unit Tests
@@ -51,5 +49,5 @@ jobs:
       - name: Memory Leak Unit Tests
         if: ${{ inputs.run_memory_leak_test == true }}
         run: |
-          pip install -r requirements_memory_leak.txt
+          pip install --group memory-leak
           make test-memory-leak

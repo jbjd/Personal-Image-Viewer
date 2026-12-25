@@ -31,7 +31,7 @@ Feel free to take this code and edit it however you like. Please don't use it fo
 
 1. Run `make build-all` to build all \*.pyd/\*.so python module extensions.
 
-1. Run `pip install -r requirements.txt` to install python dependencies.
+1. Run `pip install --group requirements` to install python dependencies.
 
 1. Run `python main.py "C:/example/path/to/image.png"` to start the program.
 
@@ -57,7 +57,7 @@ It may be helpful to put this on *PATH* for convenience.
 
 1. Complete steps in [Instructions To Get It Running](#instructions-to-get-it-running)
 
-1. Run `pip install -r requirements_compile.txt` to install python dependencies for compilation. You will see warnings when compiling if the versions you are using are not what is expected. If you don't want to conflict with global installations of dependencies, use a virtual env.
+1. Run `pip install --group compile` to install python dependencies for compilation. You will see warnings when compiling if the versions you are using are not what is expected. If you don't want to conflict with global installations of dependencies, use a virtual env.
 
 1. With root privilege, run `make install` (recommended) or `python compile.py` if you want to set flags yourself, run `python compile.py -h` to list all of them. This will compile the code and install it into the default location. You can edit the install path, and many other things, with various flags you can pass to compile.py.
 
@@ -71,7 +71,7 @@ It may be helpful to put this on *PATH* for convenience.
 
 1. Run `git pull origin main` to get the latest updates
 
-1. Make sure Python dependencies in `requirements.txt` and `requirements_compile.txt` are up to date. You will get runtime warnings if versions are mismatched.
+1. Make sure Python dependencies in `pyproject.toml` file under `[dependency-groups]` sections `requirements` and `compile` are up to date. You will get runtime warnings if versions are mismatched, and possible failures at compile time or runtime.
 
 1. Rebuild C extension modules, e.x. `make build-all`
 

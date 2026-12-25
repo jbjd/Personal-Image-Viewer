@@ -4,9 +4,16 @@
 
 import os
 
-from personal_compile_tools.requirements import Requirement, parse_requirements_file
+from personal_compile_tools.modules import read_pyproject_file
+from personal_compile_tools.requirements import Requirement, parse_requirements
 
-module_dependencies: list[Requirement] = parse_requirements_file("requirements.txt")
+_dependency_groups: dict[str, list[str]] = read_pyproject_file()["dependency-groups"]
+module_dependencies: list[Requirement] = parse_requirements(
+    "\n".join(_dependency_groups["requirements"])
+)
+compile_dependencies: list[Requirement] = parse_requirements(
+    "\n".join(_dependency_groups["compile"])
+)
 
 # Some modules can't be followed normally or need to
 # be checked explicitly

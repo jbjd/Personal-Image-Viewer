@@ -5,10 +5,10 @@ from importlib.metadata import version as get_module_version
 
 from packaging.version import parse as _parse_version
 from personal_compile_tools.modules import get_missing_modules
-from personal_compile_tools.requirements import Requirement, parse_requirements_file
+from personal_compile_tools.requirements import Requirement
 
 from compile_utils.log import get_logger
-from compile_utils.module_dependencies import module_dependencies
+from compile_utils.module_dependencies import compile_dependencies, module_dependencies
 
 _logger = get_logger()
 
@@ -19,9 +19,7 @@ def validate_module_requirements() -> None:
 
     :raises ModuleNotFoundError: If necessary modules are not installed."""
 
-    requirements: list[Requirement] = module_dependencies + parse_requirements_file(
-        "requirements_compile.txt"
-    )
+    requirements: list[Requirement] = module_dependencies + compile_dependencies
 
     missing_modules: list[str] = []
 
