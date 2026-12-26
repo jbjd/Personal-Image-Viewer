@@ -1,5 +1,4 @@
 {
-    "C_Cpp.errorSquiggles": "disabled",
     "python.testing.pytestArgs": [
         "--ignore=tests/test_memory_leaks.py",
         "-s",
@@ -7,7 +6,6 @@
     ],
     "python.testing.unittestEnabled": false,
     "python.testing.pytestEnabled": true,
-    "python-envs.defaultEnvManager": "ms-python.python:system",
     "files.watcherExclude": {
         ".git/objects": true,
         ".git/subtree-cache": true,
@@ -20,5 +18,8 @@
     },
     "search.exclude": {
         ".*_cache": true
-    }
+    },
+    "clangd.arguments": [
+        "--query-driver=C:/msys64/ucrt64/bin/gcc.exe"
+    ]
 }

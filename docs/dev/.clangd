@@ -1,0 +1,10 @@
+CompileFlags:
+  Compiler: C:/msys64/ucrt64/bin/gcc.exe
+  Add:
+    - -xc
+    - -std=c23
+    - "-IC:/Users/<you>/AppData/Local/Programs/Python/Python312/include"
+    - "-IC:/msys64/ucrt64/include"
+    - "-IC:/Python/Personal-Image-Viewer/image_viewer/c_extensions"
+InlayHints:
+  Enabled: No
