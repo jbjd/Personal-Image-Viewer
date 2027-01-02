@@ -3,7 +3,7 @@ authors = [{ name = "James Demetris" }]
 name = "Personal-Image-Viewer"
 version = "1.0.0"
 readme = "README.md"
-requires-python = "~=3.12.0"
+requires-python = "~=3.13.0"
 
 [dependency-groups]
 requirements = [
@@ -14,7 +14,7 @@ compile = [
   "nuitka~=4.4.4",
   "personal-python-ast-optimizer @ git+https://github.com/jbjd/Python-Ast-Optimizer@v10.7.0",
   "personal-compile-tools @ git+https://github.com/jbjd/Python-Compile-Tools@v3.1.0",
-  "personal-simple-tcl-minifier @ git+https://github.com/jbjd/Simple-Tcl-Minifier@v1.1.0",
+  "personal-simple-tcl-minifier @ git+https://github.com/jbjd/Simple-Tcl-Minifier@v1.1.1",
 ]
 dev = [
   "personal-testing-tools @ git+https://github.com/jbjd/Python-Testing-Tools@v1.1.0",

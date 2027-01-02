@@ -1,7 +1,7 @@
 line-length = 88
 indent-width = 4
 
-target-version = "py312"
+target-version = "py313"
 
 exclude = ["*.ipynb", "test.py", "build/*"]
 
@@ -47,9 +47,44 @@ select = ["ALL"]
 # TRY002: Use custom exceptions
 # TRY003: Avoid specifying long messages outside the exception class (Slower and less clear)
 ignore = [
-    "C901", "COM812", "CPY", "D102", "D103", "D105", "D107", "D202", "D203", "D205", "D209", "D213", "D401", "D415", "EM", "ERA001",
-    "FBT", "FIX", "FURB136", "PLC0415", "PLR0912", "PLR0913", "PLR0917", "PLR1730", "PLR2004", "PTH", "PYI021", "S603",
-    "SIM105", "SLF001", "T201", "TC001", "TC002", "TC003", "TD002", "TD003", "TRY002", "TRY003"
+    "C901",
+    "COM812",
+    "CPY",
+    "D102",
+    "D103",
+    "D105",
+    "D107",
+    "D202",
+    "D203",
+    "D205",
+    "D209",
+    "D213",
+    "D401",
+    "D415",
+    "EM",
+    "ERA001",
+    "FBT",
+    "FIX",
+    "FURB136",
+    "PLC0415",
+    "PLR0912",
+    "PLR0913",
+    "PLR0917",
+    "PLR1730",
+    "PLR2004",
+    "PTH",
+    "PYI021",
+    "S603",
+    "SIM105",
+    "SLF001",
+    "T201",
+    "TC001",
+    "TC002",
+    "TC003",
+    "TD002",
+    "TD003",
+    "TRY002",
+    "TRY003",
 ]
 
 [lint.extend-per-file-ignores]

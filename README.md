@@ -1,6 +1,6 @@
 # Personal Image Viewer
 
-A lightweight "Personal Image Viewer" written in Python 3.12
+A lightweight "Personal Image Viewer" written in Python 3.13
 
 ## Supported File Types
 
@@ -25,7 +25,7 @@ Feel free to take this code and edit it however you like. Please don't use it fo
 
 ## Instructions To Get It Running
 
-1. Have Python 3.12.x installed.
+1. Have Python 3.13.x installed.
 
 1. Follow either [Windows dependencies](#windows-dependencies) or [Linux dependencies](#linux-dependencies)
 
@@ -51,7 +51,7 @@ It may be helpful to put this on *PATH* for convenience.
 
 1. Install *gcc*, *make*, and *libjpeg-turbo-official*
 
-1. Ensure your python has *venv* installed. Run `python3.12 -m venv .venv`, the makefile expects the specific folder name `.venv`
+1. Ensure your python has *venv* installed. Run `python3.13 -m venv .venv`, the makefile expects the specific folder name `.venv`
 
 ## Instructions To Compile
 

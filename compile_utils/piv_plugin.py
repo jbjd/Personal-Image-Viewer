@@ -15,9 +15,6 @@ _removable_std_modules = {
     "_aix_support",
     "_markupbase",
     "_pylong",
-    "cgi",
-    "cgitb",
-    "chunk",
     "cmd",
     "difflib",
     "filecmp",
@@ -26,16 +23,13 @@ _removable_std_modules = {
     "getopt",
     "html",
     "imaplib",
-    "imghdr",
     "ipaddress",
     "json",
-    "mailcap",
     "mimetypes",
     "modulefinder",
     "netrc",
     "nturl2path",
     "pickletools",
-    "pipes",
     "pkgutil",
     "platform",
     "poplib",
@@ -45,16 +39,13 @@ _removable_std_modules = {
     "rlcompleter",
     "sched",
     "shlex",
-    "sndhdr",
     "socketserver",
     "sre_compile",
     "sysconfig",
     "timeit",
     "tomllib",
     "trace",
-    "uu",
     "webbrowser",
-    "xdrlib",
 }
 
 if sys.platform != "darwin":
@@ -65,20 +56,6 @@ if sys.platform != "darwin":
 
 def _validate_deprecated_modules() -> None:
     deprecated_modules_by_version: list[tuple[tuple[int, int], set[str]]] = [
-        (
-            (3, 13),
-            {
-                "cgi",
-                "cgitb",
-                "chunk",
-                "imghdr",
-                "mailcap",
-                "pipes",
-                "sndhdr",
-                "uu",
-                "xdrlib",
-            },
-        ),
         ((3, 15), {"sre_compile"}),
         ((3, 19), {"nturl2path"}),
     ]

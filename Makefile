@@ -1,11 +1,11 @@
 ifeq ($(OS),Windows_NT)
 	override DEFAULT_PYTHON := python
-	override PYTHON_DLL := python312
+	override PYTHON_DLL := python313
 	override COMPILED_EXT = pyd
 	override OS_FLAGS =
 else
-	override DEFAULT_PYTHON := python3.12
-	override PYTHON_DLL := python3.12
+	override DEFAULT_PYTHON := python3.13
+	override PYTHON_DLL := python3.13
 	override COMPILED_EXT = so
 	override OS_FLAGS = -fPIC
 endif

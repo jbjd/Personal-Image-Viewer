@@ -22,6 +22,7 @@ class NuitkaArgs(StrEnum):
     """Nuitka arguments that are used as part of compilation."""
 
     DEPLOYMENT = "--deployment"
+    EXPERIMENTAL = "--experimental"
     STANDALONE = "--standalone"
     MINGW64 = "--mingw64"
     ENABLE_PLUGIN = "--enable-plugin"
@@ -253,6 +254,7 @@ class CompileArgumentParser:
         if os.name == "nt":
             console_node: str = ConsoleMode.FORCE if args.debug else ConsoleMode.DISABLE
             nuitka_args += [
+                NuitkaArgs.EXPERIMENTAL.with_value("force-mingw64"),
                 NuitkaArgs.MINGW64,
                 NuitkaArgs.WINDOWS_ICON_FROM_ICO.with_value(icon_path),
                 NuitkaArgs.WINDOWS_CONSOLE_MODE.with_value(console_node),

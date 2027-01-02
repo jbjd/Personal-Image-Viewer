@@ -1,16 +1,12 @@
 """Validation functions for compilation requirements."""
 
 from importlib.metadata import PackageNotFoundError
-from importlib.metadata import version as get_module_version
 
 from packaging.version import parse as _parse_version
 from personal_compile_tools.modules import get_missing_modules
 from personal_compile_tools.requirements import Requirement
 
-from compile_utils.log import get_logger
 from compile_utils.module_dependencies import compile_dependencies, module_dependencies
-
-_logger = get_logger()
 
 
 def validate_module_requirements() -> None:
@@ -31,19 +27,15 @@ def validate_module_requirements() -> None:
                 _personal_module_matches_installed_version
             )
             if not matches_installed:
-                installed_version: str = get_module_version(requirement.name)
-                _logger.warning(
-                    "Expected requirement %s but found version %s",
-                    requirement,
-                    installed_version,
-                )
+                missing_modules.append(requirement.name)
         except PackageNotFoundError:
             missing_modules.append(requirement.name)
 
     if missing_modules:
         raise ModuleNotFoundError(
-            f"Missing module dependencies {missing_modules}\n"
-            "Please install them to compile"
+            f"Missing or wrong version of module dependencies {missing_modules}\n"
+            "Check pyproject.toml file's [dependency-groups] header for sections "
+            "'requirements' and 'compile'"
         )
 
 
