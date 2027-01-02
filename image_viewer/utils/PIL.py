@@ -219,32 +219,29 @@ def _preinit() -> None:
     _Image._initialized = 2
 
 
-def _stop_unwanted_PIL_imports() -> None:  # noqa: N802
-    """Edits parts of PIL module to prevent excessive imports."""
-    from PIL.JpegImagePlugin import MARKER, Skip
-
-    # Remove calls to "APP" since its only for exif and uses removed Tiff plugin
-    # Can't edit APP directly due to PIL storing it in this dict
-    placeholder = ("", "", Skip)
-    MARKER[0xFFE0] = placeholder
-    MARKER[0xFFE1] = placeholder
-    # 0xFFE2 is left for ICC color profile info
-    for i in range(0xFFE3, 0xFFF0):
-        MARKER[i] = placeholder
-
-    del MARKER, Skip
-
-    # Edit plugins and preinit to avoid importing many unused image modules
-    _Image._plugins = []
-    _Image.preinit = _preinit  # ty: ignore[invalid-assignment]
-
-
 def init_PIL(font_file: str, font_size: int) -> None:  # noqa: N802
     """Sets up font and edit PIL's internal list of plugins to load."""
 
-    _stop_unwanted_PIL_imports()
-
     ImageDraw.font = _get_PIL_font(font_file, font_size)
+
+    # Edit plugins and preinit to avoid importing many unused image modules
+    _Image.preinit = _preinit  # ty: ignore[invalid-assignment]
+
+    # Only needed in non-compiled builds, keep inline with compile time changes
+    if __debug__:
+        from PIL.JpegImagePlugin import MARKER, Skip
+
+        _Image._plugins = []
+
+        # Remove exif and Tiff plugin
+        # Can't edit APP directly due to PIL storing it in this dict
+        placeholder = ("", "", Skip)
+        MARKER[0xFFE1] = placeholder
+        # 0xFFE2 is left for ICC color profile info
+        for i in range(0xFFE3, 0xFFF0):
+            MARKER[i] = placeholder
+
+        del MARKER, Skip
 
 
 def _get_PIL_font(font_file: str, font_size: int) -> FreeTypeFont:  # noqa: N802

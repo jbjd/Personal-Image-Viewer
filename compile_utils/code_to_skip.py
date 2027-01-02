@@ -397,7 +397,6 @@ machine_specific_call_folds: dict[str, FoldableConstant] = {
 
 remove_all_re = RegexReplacement("^.*$", flags=re.DOTALL)
 regex_to_apply_py: dict[str, list[RegexReplacement]] = {
-    f"{IMAGE_VIEWER_NAME}.utils.PIL": [RegexReplacement(r"_Image._plugins = \[\]")],
     "PIL.__init__": [
         RegexReplacement(r"_plugins = \[.*?\]", "_plugins=[]", flags=re.DOTALL),
         RegexReplacement(r"from \. import _version.*del _version", flags=re.DOTALL),
@@ -480,6 +479,16 @@ regex_to_apply_py: dict[str, list[RegexReplacement]] = {
             r"def jpeg_factory\(.*return im",
             "def jpeg_factory(fp,filename=None):return JpegImageFile(fp,filename)",
             flags=re.DOTALL,
+        ),
+        RegexReplacement(  # Remove Exif usage to remove Tiff dependency
+            r'\("APP([13-9]|(1[0-5]))", "Application segment ([13-9]|(1[0-5]))", APP\)',
+            '("", "", Skip)',
+            count=0,
+        ),
+        RegexReplacement(  # Redundant with above removal of APP calls
+            r"marker == 0xFFE[1DE]",
+            "False",
+            count=0,
         ),
         RegexReplacement(  # Remove Exif usage to remove Tiff dependency
             r"if isinstance\(exif, Image\.Exif\):\s+exif = exif.tobytes\(\)"
