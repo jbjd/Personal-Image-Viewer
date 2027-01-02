@@ -24,6 +24,7 @@ class NuitkaArgs(StrEnum):
     DEPLOYMENT = "--deployment"
     EXPERIMENTAL = "--experimental"
     STANDALONE = "--standalone"
+    LTO = "--lto"
     MINGW64 = "--mingw64"
     ENABLE_PLUGIN = "--enable-plugin"
     NO_FOLLOW_IMPORT = "--nofollow-import-to"
@@ -205,6 +206,7 @@ class CompileArgumentParser:
         nuitka_args: list[str] = [
             f"{PivPluginArgs.PIV_ARGS}={args}",
             NuitkaArgs.STANDALONE,
+            NuitkaArgs.LTO.with_value("yes"),
             NuitkaArgs.ENABLE_PLUGIN.with_value("tk-inter"),
             self._get_data_file_arg(icon_path, icon_relative_path),
         ]

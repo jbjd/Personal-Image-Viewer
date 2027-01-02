@@ -12,7 +12,6 @@ from nuitka.utils.ModuleNames import ModuleName
 _removable_std_modules = {
     "__hello__",
     "__phello__",
-    "_aix_support",
     "_markupbase",
     "_pylong",
     "cmd",
@@ -41,17 +40,13 @@ _removable_std_modules = {
     "shlex",
     "socketserver",
     "sre_compile",
-    "sysconfig",
     "timeit",
     "tomllib",
-    "trace",
     "webbrowser",
 }
 
-if sys.platform != "darwin":
-    _removable_std_modules.add("_osx_support")
-    if sys.platform == "win32":
-        _removable_std_modules.add("configparser")
+if sys.platform == "win32":
+    _removable_std_modules.add("configparser")
 
 
 def _validate_deprecated_modules() -> None:

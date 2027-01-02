@@ -11,7 +11,7 @@ requirements = [
   "Send2trash==1.8.3; platform_system != 'Windows'",
 ]
 compile = [
-  "nuitka~=4.4.4",
+  "nuitka~=4.5.2",
   "personal-python-ast-optimizer @ git+https://github.com/jbjd/Python-Ast-Optimizer@v10.7.0",
   "personal-compile-tools @ git+https://github.com/jbjd/Python-Compile-Tools@v3.1.0",
   "personal-simple-tcl-minifier @ git+https://github.com/jbjd/Simple-Tcl-Minifier@v1.1.1",
